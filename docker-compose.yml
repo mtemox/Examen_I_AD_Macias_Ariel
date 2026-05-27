@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  servidor_rpc:
+    build: ./backend
+    container_name: contenerdor_servidor_rpc
+  
+  cliente_rpc:
+    build: ./cliente
+    container_name: contenedor_cliente_rpc
+    ports:
+      - "5000:8000"
+    depends_on:
+      - servidor_rpc
+    stdin_open: true
+    tty: true
+  
